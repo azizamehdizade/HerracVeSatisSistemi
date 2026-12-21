@@ -26,7 +26,7 @@ namespace HerracVeSatisSistemi
             txtStartPrice.Text = "5000";
             txtCurrentBid.Text = "5000 AZN";
 
-            // ToolTip tənzimləmələri
+           
             toolTip1.Active = true;
             toolTip1.ToolTipTitle = "Məlumat";
             toolTip1.ToolTipIcon = ToolTipIcon.Info;
@@ -34,7 +34,7 @@ namespace HerracVeSatisSistemi
             toolTip1.SetToolTip(txtBidderName, "İştirakçı kodunu daxil edin (Məs: EMP-245)");
             toolTip1.SetToolTip(txtNewBidAmount, "Hazırkı qiymətdən yüksək məbləğ yazın");
 
-            // Cədvəldə yazıların kəsilməməsi (...) üçün sütun genişlikləri
+       
             dataGridView1.Columns[0].FillWeight = 85;  // Hərrac Kodu
             dataGridView1.Columns[1].FillWeight = 85;  // Məhsul Adı
             dataGridView1.Columns[2].FillWeight = 80;  // İştirakçı
@@ -64,7 +64,7 @@ namespace HerracVeSatisSistemi
 
         private void btnStartAuction_Click(object sender, EventArgs e)
         {
-            // Hər yeni hərrac başlayanda unikal yeni kod generasiya olunur
+         
             Random r = new Random();
             txtAuctionCode.Text = "AUC-" + r.Next(100, 999).ToString();
 
@@ -132,7 +132,7 @@ namespace HerracVeSatisSistemi
 
                     string mehsulKodu = cmbProducts.Text.Substring(0, 7);
 
-                    // Köhnə lider sətrin statusunu adi edirik
+      
                     for (int i = 0; i < dataGridView1.Rows.Count; i++)
                     {
                         if (dataGridView1.Rows[i].Cells[4].Value.ToString() == "👑 LİDER TƏKLİF")
@@ -143,7 +143,6 @@ namespace HerracVeSatisSistemi
                         }
                     }
 
-                    // Ən yüksək məbləğ verəni cədvəlin ən yuxarı sətrinə (0-cı indeksə) əlavə edirik
                     dataGridView1.Rows.Insert(0,
                         txtAuctionCode.Text,
                         mehsulKodu,
@@ -157,7 +156,6 @@ namespace HerracVeSatisSistemi
                     dataGridView1.ClearSelection();
                     dataGridView1.Rows[0].Selected = true;
 
-                    // Hər yeni lider təklifdə taymerə +10 saniyə əlavə olunur
                     qalanSaniye += 10;
                     txtNewBidAmount.Clear();
                 }
@@ -210,7 +208,6 @@ namespace HerracVeSatisSistemi
             errorProvider1.Clear();
             dataGridView1.Rows.Clear();
 
-            // Seçili məhsulun başlanğıc qiymətini bərpa edir
             cmbProducts_SelectedIndexChanged(sender, e);
         }
 
